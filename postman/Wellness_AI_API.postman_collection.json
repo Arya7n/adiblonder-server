@@ -1,0 +1,135 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Wellness AI API",
+		"description": "API collection for Wellness AI application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User Management",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"phoneNumber\": \"{{phoneNumber}}\",\n    \"name\": \"{{name}}\",\n    \"age\": {{age}},\n    \"gender\": \"{{gender}}\",\n    \"height_cm\": {{height_cm}},\n    \"weight_kg\": {{weight_kg}},\n    \"targetWeight_kg\": {{targetWeight_kg}},\n    \"dietaryPreferences\": [\"{{dietaryPreference}}\"],\n    \"healthGoals\": [\"{{healthGoal}}\"],\n    \"language\": \"{{language}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						},
+						"description": "Register a new user with their details"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/users/profile/{{phoneNumber}}?language={{language}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"profile",
+								"{{phoneNumber}}"
+							],
+							"query": [
+								{
+									"key": "language",
+									"value": "{{language}}"
+								}
+							]
+						},
+						"description": "Get user profile by phone number"
+					},
+					"response": []
+				},
+				{
+					"name": "Update User Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"weight_kg\": {{newWeight}},\n    \"dietaryPreferences\": [\"{{newDietaryPreference}}\"],\n    \"healthGoals\": [\"{{newHealthGoal}}\"]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/profile/{{phoneNumber}}?language={{language}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"profile",
+								"{{phoneNumber}}"
+							],
+							"query": [
+								{
+									"key": "language",
+									"value": "{{language}}"
+								}
+							]
+						},
+						"description": "Update user profile information"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing user registration and profiles"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+} 
